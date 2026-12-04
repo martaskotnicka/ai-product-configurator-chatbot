@@ -1,0 +1,2 @@
+{"__type":"$$EventMessageAudit","id":"22da8ad3-6202-47ec-8994-8426722bcf47","ts":"2026-08-18T20:39:02.781+00:00","eventName":"n8n.audit.user.login.success","message":"n8n.audit.user.login.success","payload":{"userId":"6709c39c-c11d-4a6d-ac10-b535bc3cdd46","_email":"275089@student.pwr.edu.pl","_firstName":"Marta","_lastName":"Skotnicka","globalRole":"global:owner","authenticationMethod":"email"}}
+{"__type":"$$EventMessageConfirm","confirm":"22da8ad3-6202-47ec-8994-8426722bcf47","ts":"2026-08-18T20:39:02.844+00:00","source":{"id":"0","name":"eventBus"}}
