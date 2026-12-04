@@ -1,0 +1,16 @@
+# Do obrazu trafia tylko to, co wskazuje Dockerfile.
+.git
+.github
+docs
+data
+*.md
+
+# Pliki runtime n8n, których nie przenosimy do obrazu
+node/.cache
+node/.ash_history
+node/.n8n/*.log
+node/.n8n/crash.journal
+node/.n8n/binaryData
+node/.n8n/git
+node/.n8n/ssh
+node/.n8n/.demo-owner-reset-done

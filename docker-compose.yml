@@ -1,0 +1,50 @@
+# Alternatywa dla `docker run`: konfigurator + lokalny model językowy (Ollama)
+# w jednym poleceniu:  docker compose up -d --build
+#
+# Credential "Ollama account 2" w n8n wskazuje na http://host.docker.internal:11434,
+# dlatego Ollama publikuje port 11434 na hoście, a n8n dostaje wpis host-gateway.
+
+services:
+  configurator:
+    build: .
+    image: ai-product-configurator:latest
+    container_name: ai-product-configurator
+    ports:
+      - "5678:5678"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - n8n_data:/home/node/.n8n
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    # Odkomentuj, jeśli masz kartę NVIDIA i NVIDIA Container Toolkit:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  # Jednorazowo pobiera model qwen3:8b (~5 GB), którego używa workflow
+  ollama-pull:
+    image: ollama/ollama:latest
+    depends_on:
+      - ollama
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    entrypoint: ["/bin/sh", "-c", "sleep 3 && ollama pull qwen3:8b"]
+    restart: "no"
+
+volumes:
+  # Przy pierwszym starcie wolumen jest wypełniany bazą z obrazu
+  n8n_data:
+  ollama_data:

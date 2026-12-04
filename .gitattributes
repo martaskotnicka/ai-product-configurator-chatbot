@@ -1,2 +1,9 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Skrypty powłoki muszą mieć końce linii LF, inaczej nie uruchomią się w kontenerze
+*.sh text eol=lf
+Dockerfile text eol=lf
+
+# Baza n8n to plik binarny
+*.sqlite binary
